@@ -101,6 +101,8 @@
             </div>
         </section>
     </div>
+
+    <KurisuPortrait />
 </template>
 
 <script setup lang="ts">
@@ -112,6 +114,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import BrandIcon from '@/components/BrandIcon.vue'
 import DecorativeOrbit from '@/components/DecorativeOrbit.vue'
+import KurisuPortrait from '@/components/KurisuPortrait.vue'
 import PortraitPlaceholder from '@/components/PortraitPlaceholder.vue'
 
 import { useI18n } from 'vue-i18n'

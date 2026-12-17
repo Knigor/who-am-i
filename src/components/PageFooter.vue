@@ -11,11 +11,11 @@
                 <div class="grid grid-cols-2 gap-6 md:gap-8">
                     <a
                         v-for="contact in contacts"
-                        :key="contact.name"
-                        target="_blank"
+                        :key="contact.href"
                         rel="noopener noreferrer"
                         class="border-b border-portfolio-line pt-1 pb-4 font-interface outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand"
                         :href="contact.href"
+                        :target="contact.href.startsWith('https:') ? '_blank' : undefined"
                     >
                         <span class="flex items-center justify-between gap-3 text-base">
                             {{ contact.name }}
@@ -45,13 +45,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import { ArrowUpRight } from '@lucide/vue'
 
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
-const contacts = [
+const contacts = computed(() => [
     {
         name: 'LinkedIn',
         href: 'https://www.linkedin.com/in/knigor/'
@@ -60,12 +62,21 @@ const contacts = [
         name: 'GitHub',
         href: 'https://github.com/Knigor'
     },
-]
+    {
+        name: 'Telegram',
+        href: 'https://t.me/Kn1gor'
+    },
+    {
+        name: t('email'),
+        href: 'mailto:knigor1337@gmail.com'
+    },
+])
 </script>
 
 <i18n locale="ru-RU">
 {
     "contacts": "Контакты",
+    "email": "Почта",
     "source": "Исходный код"
 }
 </i18n>
@@ -73,6 +84,7 @@ const contacts = [
 <i18n locale="en-GB">
 {
     "contacts": "Contact",
+    "email": "Email",
     "source": "Source code"
 }
 </i18n>

@@ -6,7 +6,11 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
     base: '/who-am-i/',
-    plugins: [vue(), tailwindcss(), VueI18nPlugin()],
+    plugins: [
+        vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'model-viewer' } } }),
+        tailwindcss(),
+        VueI18nPlugin(),
+    ],
     resolve: {
         alias: {
             '@': path.resolve(__dirname, './src'),

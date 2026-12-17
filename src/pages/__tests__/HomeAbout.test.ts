@@ -72,13 +72,16 @@ describe('Главная и обо мне', () => {
     test('переводит открытую страницу, оглавление и контакты и сохраняет якорный переход', async () => {
         const { user, router } = await renderPortfolio('/about')
         const navigation = screen.getByRole('navigation', { name: 'Основная навигация' })
+        const footer = screen.getByRole('contentinfo')
+
+        expect(within(footer).getByRole('link', { name: 'Почта' }).getAttribute('href')).toBe('mailto:knigor1337@gmail.com')
 
         await user.click(within(navigation).getByRole('button', { name: 'English' }))
 
         expect(await screen.findByRole('heading', { level: 1, name: 'About me.' })).toBeTruthy()
         expect(screen.getByRole('region', { name: 'How I work' })).toBeTruthy()
         expect(screen.getByRole('region', { name: 'Hackathons and personal projects' })).toBeTruthy()
-        expect(within(screen.getByRole('contentinfo')).getByRole('heading', { name: 'Contact' })).toBeTruthy()
+        expect(within(footer).getByRole('heading', { name: 'Contact' })).toBeTruthy()
 
         const contents = screen.getByRole('navigation', { name: 'On this page' })
         const link = within(contents).getByRole('link', { name: 'How I work' })
@@ -88,9 +91,12 @@ describe('Главная и обо мне', () => {
         await waitFor(() => expect(router.currentRoute.value.hash).toBe('#approach'))
         expect(document.getElementById('approach')?.getAttribute('aria-labelledby')).toBe('approach-title')
 
-        const footer = screen.getByRole('contentinfo')
         expect(within(footer).getByRole('link', { name: /LinkedIn/ }).getAttribute('href')).toBe('https://www.linkedin.com/in/knigor/')
         expect(within(footer).getByRole('link', { name: /GitHub/ }).getAttribute('href')).toBe('https://github.com/Knigor')
+        expect(within(footer).getByRole('link', { name: 'Telegram' }).getAttribute('href')).toBe('https://t.me/Kn1gor')
+        const email = within(footer).getByRole('link', { name: 'Email' })
+        expect(email.getAttribute('href')).toBe('mailto:knigor1337@gmail.com')
+        expect(email.hasAttribute('target')).toBe(false)
     })
 
     test('переводит краткое представление и направления на главной', async () => {
